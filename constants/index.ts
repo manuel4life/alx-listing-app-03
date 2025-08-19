@@ -1,8 +1,9 @@
-
+// constants/index.ts
 import { PropertyProps } from '../interfaces';
-export const API_BASE_URL = 'https://api.example.com'
 
-export const PLACEHOLDER_IMAGE = '/assets/placeholder.jpg'
+export const DEFAULT_BUTTON_LABEL = 'Click me';
+export const DEFAULT_CARD_TITLE = 'Card Title';
+export const DEFAULT_CARD_DESCRIPTION = 'Card description goes here.';
 
 
 export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
@@ -21,7 +22,7 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "3",
             occupants: "4-6"
         },
-        image: "https://example.com/image1.jpg",
+        image: "/assets/Villa_Arrecife.png",
         discount: ""
     },
     {
@@ -39,7 +40,7 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "2",
             occupants: "5-7"
         },
-        image: "https://example.com/image2.jpg",
+        image: "/assets/Almyros.png",
         discount: "30"
     },
     {
@@ -57,7 +58,7 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "1",
             occupants: "2-3"
         },
-        image: "https://example.com/image3.jpg",
+        image: "/assets/Designer_villa.png",
         discount: ""
     },
     {
@@ -75,7 +76,7 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "2",
             occupants: "2-4"
         },
-        image: "https://example.com/image4.jpg",
+        image: "/assets/Palais_Hassoun.png",
         discount: "15"
     },
     {
@@ -93,7 +94,7 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "2",
             occupants: "4-6"
         },
-        image: "https://example.com/image5.jpg",
+        image: "/assets/img.png",
         discount: "20"
     },
     {
@@ -111,7 +112,7 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "4",
             occupants: "8-10"
         },
-        image: "https://example.com/image6.jpg",
+        image: "/assets/Modern_beach.png",
         discount: ""
     },
     {
@@ -129,7 +130,7 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "3",
             occupants: "4-5"
         },
-        image: "https://example.com/image7.jpg",
+        image: "/assets/Riverside_house.png",
         discount: "10"
     },
     {
@@ -147,7 +148,7 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "3",
             occupants: "5-6"
         },
-        image: "https://example.com/image8.jpg",
+        image: "/assets/Villa_Lamp.png",
         discount: "25"
     },
     {
@@ -165,7 +166,7 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "1",
             occupants: "2-3"
         },
-        image: "https://example.com/image9.jpg",
+        image: "/assets/List_1.png",
         discount: ""
     },
     {
@@ -183,7 +184,7 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "2",
             occupants: "5-7"
         },
-        image: "https://example.com/image10.jpg",
+        image: "/assets/Happy_Valley.png",
         discount: "40"
     },
     {
@@ -201,7 +202,7 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "4",
             occupants: "6-8"
         },
-        image: "https://example.com/image11.jpg",
+        image: "/assets/Villa_l 'Oui.png",
         discount: "50"
     },
     {
@@ -219,7 +220,7 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "3",
             occupants: "4-6"
         },
-        image: "https://example.com/image12.jpg",
+        image: "/assets/Riad.png",
         discount: ""
     },
     {
@@ -237,7 +238,7 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "2",
             occupants: "2-4"
         },
-        image: "https://example.com/image13.jpg",
+        image: "/assets/Casa.png",
         discount: "35"
     },
     {
@@ -255,7 +256,7 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "1",
             occupants: "2"
         },
-        image: "https://example.com/image14.jpg",
+        image: "/assets/Villa_White.png",
         discount: ""
     },
     {
@@ -273,7 +274,7 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "4",
             occupants: "6-8"
         },
-        image: "https://example.com/image15.jpg",
+        image: "/assets/Royal_Zephyr.png",
         discount: "20"
     },
     {
@@ -291,7 +292,7 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "1",
             occupants: "2-4"
         },
-        image: "https://example.com/image16.jpg",
+        image: "/assets/cabin.png",
         discount: "25"
     },
     {
@@ -309,7 +310,7 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "3",
             occupants: "6-8"
         },
-        image: "https://example.com/image17.jpg",
+        image: "/assets/Riverfont_mansion.png",
         discount: "30"
     },
     {
@@ -327,7 +328,7 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "3",
             occupants: "4-5"
         },
-        image: "https://example.com/image18.jpg",
+        image: "/assets/Gokce_Estate.png",
         discount: ""
     },
     {
@@ -345,7 +346,7 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "5",
             occupants: "8-10"
         },
-        image: "https://example.com/image19.jpg",
+        image: "/assets/Luxury_1000.png",
         discount: "60"
     },
     {
@@ -363,20 +364,148 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [
             shower: "3",
             occupants: "4-5"
         },
-        image: "https://example.com/image20.jpg",
+        image: "/assets/Earthen.png",
         discount: ""
     }
 ];
 
 export const FILTER_OPTIONS = [
+    "All",
     "Top Villa",
+    "Free Reschedule",
+    "Book Now, Pay Later",
     "Self Checkin",
-    "Free Parking",
-    "Mountain View",
-    "Beachfront",
-    "Luxury",
-    "Pool",
-    "Pet Friendly"
+    "Instant Book"
 ];
 
-export const HERO_IMAGE_URL = "https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80";
+export const PROPERTYLISTINGDESCRIPTIONS = [
+    {
+        id: 1,
+        name: "Villa Arrecife Beach House",
+        image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+        rating: 4.76,
+        reviewCount: 345,
+        address: {
+            city: "Sidemen, Bali",
+            country: "Indonesia"
+        },
+        price: 2500,
+        offers: {
+            bed: "4",
+            shower: "2",
+            occupants: "8"
+        },
+        category: [
+            "Mountain view",
+            "Shared beach access",
+            "Chef",
+            "Butler",
+            "Cleaning available during stay",
+            "Bartender",
+            "Pool - infinity",
+            "Hot tub",
+            "Kitchen",
+            "Wifi"
+        ],
+        discount: "null",
+        description: "Feel like exploring the Dominican? Start the day with a hike on one of Playa Morón's many trails. Weave your way around the gated community to find secluded sandy coves for swimming and paddleboarding. When you'Feel like exploring the Dominican? Start the day with a hike on one of Playa Morón's many trails. Weave your way around the gated community to find secluded sandy coves for swimming and paddleboarding. When you're ready to chill with friends, the beach house pool awaits. Spend the night entertaining in the outdoor lounge, sipping drinks in the hot tub, and gazing out over incredible ocean views.",
+        amenities: [
+            "BEDROOM & BATHROOM",
+            "• Bedroom 1 - Primary: King size bed, Ensuite bathroom with stand-alone rain shower, Dual vanity, Walk-in closet, Television, Sofa, Deck, Balcony, Ocean view"
+        ],
+        images: [
+            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+            "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+            "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+        ]
+    },
+    {
+        id: 2,
+        name: "Luxury Ocean Villa",
+        image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+        rating: 4.9,
+        reviewCount: 234,
+        address: {
+            city: "Malibu",
+            country: "California"
+        },
+        price: 3200,
+        offers: {
+            bed: "5",
+            shower: "3",
+            occupants: "10"
+        },
+        category: [
+            "Ocean view",
+            "Private beach",
+            "Pool",
+            "Hot tub",
+            "Kitchen",
+            "Wifi",
+            "Gym",
+            "Spa"
+        ],
+        discount: "15",
+        description: "Experience luxury at its finest in this stunning oceanfront villa. Wake up to breathtaking ocean views and enjoy private beach access.",
+        amenities: [
+            "LUXURY AMENITIES",
+            "• Master Suite with ocean views",
+            "• Private infinity pool",
+            "• Direct beach access"
+        ],
+        images: [
+            "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+        ]
+    }
+];
+
+// Sample reviews data
+export const SAMPLE_REVIEWS = [
+    {
+        id: 1,
+        name: "Kerry",
+        avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80",
+        rating: "★★★★★",
+        comment: "I simply don't have the words to describe how incredibly beautiful the villa and its surroundings are. This is a wonderful remote spot that is simply breathtaking.",
+        date: "March 2024",
+        yearsOnPlatform: "2 years on ALX",
+        tripType: "Family trip"
+    },
+    {
+        id: 2,
+        name: "Pooja",
+        avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80",
+        rating: "★★★★★",
+        comment: "We stayed at this home for a family vacation of 7 adults (including 3 couples, 1 baby) and had a fantastic stay. The house was BEAUTIFUL and honestly better than shown in pictures.",
+        date: "March 2024",
+        yearsOnPlatform: "1 years on ALX",
+        tripType: "Family trip"
+    },
+    {
+        id: 3,
+        name: "Cindy & Ben",
+        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80",
+        rating: "★★★★★",
+        comment: "I simply don't have the words to describe how incredibly beautiful the villa and its surroundings are. This is a wonderful remote spot that is simply breathtaking.",
+        date: "August 2023",
+        yearsOnPlatform: "1 years on ALX",
+        tripType: "Family trip"
+    },
+    {
+        id: 4,
+        name: "Marnie",
+        avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80",
+        rating: "★★★★★",
+        comment: "We stayed at this home for a family vacation of 7 adults (including 3 couples, 1 baby) and had a fantastic stay. The house was BEAUTIFUL and honestly better than shown in pictures.",
+        date: "January 2023",
+        yearsOnPlatform: "5 years on ALX",
+        tripType: "Family trip"
+    }
+];
+
+
+
+export const Hero_Image = '/assets/Hero-Image.png';
+export const Hero_Image_Mobile = '/assets/Hero-Image-Mobile.png';
+// export const Villa_Arrecife_Beach_House = '/assets/Villa_Arrecife.png'

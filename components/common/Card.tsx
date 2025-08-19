@@ -1,16 +1,20 @@
-import React from 'react'
-import { CardProps } from '../../interfaces'
+// components/common/Card.tsx
+import React from "react";
+import { CardProps } from "../../interfaces";
 
-const Card: React.FC<CardProps> = ({ title, description, imageUrl }) => {
+const Card: React.FC<CardProps> = ({
+  title = "Card Title",
+  description = "Card description goes here.",
+  children,
+  className = "",
+}) => {
   return (
-    <div className="border rounded-lg shadow-md overflow-hidden max-w-sm">
-      <img src={imageUrl} alt={title} className="w-full h-48 object-cover" />
-      <div className="p-4">
-        <h2 className="text-xl font-semibold">{title}</h2>
-        <p className="text-gray-600">{description}</p>
-      </div>
+    <div className={`p-6 rounded-lg shadow-md bg-white ${className}`}>
+      {title && <h2 className="text-xl font-bold mb-2">{title}</h2>}
+      {description && <p className="text-gray-700 mb-4">{description}</p>}
+      {children}
     </div>
-  )
-}
+  );
+};
 
-export default Card
+export default Card;

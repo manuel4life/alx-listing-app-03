@@ -1,67 +1,74 @@
 export interface ButtonProps {
   label: string;
   onClick: () => void;
+  disabled?: boolean;
+  className?: string;
+  type?: 'button' | 'submit' | 'reset';
 }
 
 export interface CardProps {
   title: string;
   description: string;
-  imageUrl: string;
+  children?: React.ReactNode;
+  className?: string;
 }
 
-export interface Address {
-  state: string;
-  city: string;
-  country: string;
-}
-
-export interface Offers {
-  bed: string;
-  shower: string;
-  occupants: string;
-}
 
 export interface PropertyProps {
   name: string;
-  address: Address;
-  category: string[];
+  address: {
+    state?: string;
+    city: string;
+    country: string;
+  };
   rating: number;
-  offers: Offers;
+  category: string[];
+  price: number;
+  offers: {
+    bed: string;
+    shower: string;
+    occupants: string;
+  };
   image: string;
   discount: string;
-  price: number;
 }
 
-export interface BookingDetails {
-  propertyName: string;
-  propertyImage: string;
-  reviewScore: number;
+export interface PropertyCardProps {
+  property: PropertyProps;
+}
+
+
+export interface PillProps {
+  label: string;
+  isActive: boolean;
+  onClick: () => void;
+}
+
+export interface PropertyDescProps extends PropertyProps {
+  id: number;
   reviewCount: number;
-  startDate: string;
-  endDate: string;
-  totalNights: number;
-  pricePerNight: number;
-  bookingFee: number;
-  taxes: number;
-  freeCancellationDate: string;
-  checkInDate: string;
+  description: string;
+  amenities: string[];
+  images: string[];
 }
 
-
-export interface OrderSummaryProps {
-  bookingDetails: BookingDetails;
+export interface PropertyDetailProps {
+  property: PropertyDescProps;
 }
 
-export interface BookingFormProps {
-  onSubmit: (data: BookingDetails) => void;
-  initialValues?: BookingDetails;
+export interface ReviewProps {
+  id: number;
+  name: string;
+  avatar: string;
+  rating: string;
+  comment: string;
+  date: string;
+  yearsOnPlatform: string;
+  tripType: string;
 }
 
-
-export interface CancellationPolicyProps {
-  policyText: string;
-  refundPercentage: number;
-  cancellationDeadline: string;
-  freeCancellationDate: string;
-  checkInDate: string;
+export interface AccommodationType {
+  id: string;
+  name: string;
+  icon: React.ReactNode;
 }
